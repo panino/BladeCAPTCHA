@@ -25,6 +25,12 @@ if (rand(1, 100) === 1) {
     cleanOldRateLogs();
 }
 
+// la clave se usa como parte de un nombre de archivo
+if (in_array($proceso, ['GET_POW_CHALLENGE', 'VALIDATE_POW_CHALLENGE'], true)
+    && !preg_match('/^[A-Za-z0-9_-]{8,128}$/', (string)$claveCaptcha)) {
+    respondJsonError('Invalid captcha key', 400, 'invalid_key');
+}
+
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 if (!checkRateLimit($ip)) {
     http_response_code(429);
